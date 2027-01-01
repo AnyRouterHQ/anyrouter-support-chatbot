@@ -3,7 +3,7 @@
 > Answers common questions and hands hard ones to a person.
 
 A chat box you add to your website with one script tag. It answers from your FAQ
-through [AnyRouter](https://anyrouter.dev). When the FAQ is not enough, it takes
+through [AnyRouter](https://anyrouter.dev/?utm_source=github&utm_medium=readme&utm_campaign=anyrouter-support-chatbot). When the FAQ is not enough, it takes
 the customer's email or phone number and sends you the conversation.
 
 ## Run
