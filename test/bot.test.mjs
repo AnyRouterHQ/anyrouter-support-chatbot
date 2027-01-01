@@ -31,6 +31,7 @@ test("a handoff is saved with the contact and the talk", async (t) => {
   t.after(() => app.close())
   const base = `http://127.0.0.1:${app.address().port}`
   const post = (origin, body) => fetch(`${base}/contact`, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify(body) })
+  assert.equal((await post("null", { contact: "a@b.co" })).status, 403)
   assert.equal((await post("https://evil.example", { contact: "a@b.co", messages: question })).status, 403)
   assert.equal((await post("https://shop.example", { contact: "nope", messages: question })).status, 400)
   assert.equal((await post("https://shop.example", { contact: "a@b.co", messages: question })).status, 200)

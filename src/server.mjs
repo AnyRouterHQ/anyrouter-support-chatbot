@@ -13,7 +13,8 @@ export function createApp({ faq, origins = [], trustProxy = false, options, stor
   const allowContact = rateLimiter(3, 10 * 60_000)
   return createServer(async (request, response) => {
     const origin = request.headers.origin
-    const ownOrigin = origin && new URL(origin).host === request.headers.host
+    // Sandboxed pages send "null", which is not a URL.
+    const ownOrigin = origin && URL.canParse(origin) && new URL(origin).host === request.headers.host
     const cors = origin && origins.includes(origin) ? { "access-control-allow-origin": origin, "access-control-allow-headers": "content-type", vary: "origin" } : {}
     const ip = (trustProxy && request.headers["x-forwarded-for"]?.split(",").at(-1).trim()) || request.socket.remoteAddress
     const json = (status, body) => send(response, status, body, undefined, cors)
